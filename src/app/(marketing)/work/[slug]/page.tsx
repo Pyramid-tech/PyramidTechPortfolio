@@ -16,6 +16,7 @@ import { getActiveProjectSlugs, getAdjacentActiveProjects } from '@/lib/data/pro
 import { getProjectForPage } from '@/lib/data/project-cached';
 import { resilient } from '@/lib/data/resilient';
 import { withDbRetry } from '@/lib/db/retry';
+import { pageMetadata } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 export const revalidate = 300;
@@ -33,28 +34,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = await getProjectForPage(params.slug);
   if (!project) return { title: 'Project not found' };
 
-  const image = project.featuredMedia?.url ?? project.featuredMedia?.posterUrl ?? undefined;
+  const imageUrl = project.featuredMedia?.url ?? project.featuredMedia?.posterUrl;
 
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: {
-      type: 'article',
-      title: project.title,
-      description: project.summary,
-      url: `/work/${project.slug}`,
-      images: image
-        ? [{ url: image, alt: project.featuredMedia?.altText ?? project.title }]
-        : undefined,
-    },
-    twitter: {
-      card: image ? 'summary_large_image' : 'summary',
-      title: project.title,
-      description: project.summary,
-      images: image ? [image] : undefined,
-    },
-  };
+    path: `/work/${project.slug}`,
+    type: 'article',
+    image: imageUrl
+      ? { url: imageUrl, alt: project.featuredMedia?.altText ?? project.title }
+      : undefined,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: Params) {

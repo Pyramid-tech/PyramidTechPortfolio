@@ -4,14 +4,15 @@ import { Team } from '@/components/team';
 import { Footer } from '@/components/marketing';
 import { getActiveTeamMembers } from '@/lib/data/team';
 import { withDbRetry } from '@/lib/db/retry';
+import { pageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Team',
   description: 'The engineers and designers behind Pyramid, based in Beirut.',
-  alternates: { canonical: '/team' },
-};
+  path: '/team',
+});
 
 export default async function TeamPage() {
   const members = await withDbRetry(getActiveTeamMembers);

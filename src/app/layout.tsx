@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { fontVariables } from '@/lib/fonts';
 import { AppShell, DeviceScript, ThemeScript } from '@/components/theme';
 import { SITE } from '@/lib/site';
+import { OPEN_GRAPH_BASE, TWITTER_BASE } from '@/lib/seo';
 
 import './globals.scss';
 
@@ -24,19 +25,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
   openGraph: {
+    ...OPEN_GRAPH_BASE,
     type: 'website',
-    siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
-    url: SITE.url,
-    locale: 'en_US',
-  },
-  twitter: {
-    card: 'summary_large_image',
     title: `${SITE.name} - ${SITE.tagline}`,
     description: SITE.description,
-    site: '@pyramidtech05',
-    creator: '@pyramidtech05',
+    url: '/',
+  },
+  twitter: {
+    ...TWITTER_BASE,
+    title: `${SITE.name} - ${SITE.tagline}`,
+    description: SITE.description,
   },
   robots: { index: true, follow: true },
   icons: {

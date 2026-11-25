@@ -6,6 +6,7 @@ import { Footer } from '@/components/marketing';
 import { PolicyDocument } from '@/components/projects';
 import { getProjectPrivacyPolicy } from '@/lib/data/project';
 import { withDbRetry } from '@/lib/db/retry';
+import { pageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
 
@@ -27,9 +28,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!policy) return { title: 'Privacy policy not found' };
 
   return {
-    title: `${policy.title} Privacy Policy`,
-    description: `How the ${policy.title} app collects, uses and protects your information.`,
-    alternates: { canonical: `/work/${policy.slug}/privacy` },
+    ...pageMetadata({
+      title: `${policy.title} Privacy Policy`,
+      description: `How the ${policy.title} app collects, uses and protects your information.`,
+      path: `/work/${policy.slug}/privacy`,
+    }),
     robots: { index: false, follow: false },
   };
 }

@@ -6,15 +6,16 @@ import { ProjectGrid, ProjectGridSkeleton } from '@/components/projects';
 import SectionTitle from '@/components/ui/section-title';
 import { getActiveProjects } from '@/lib/data/project';
 import { withDbRetry } from '@/lib/db/retry';
+import { pageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Work',
   description:
     'Work from Pyramid: websites, mobile and desktop applications, and the platforms behind them.',
-  alternates: { canonical: '/work' },
-};
+  path: '/work',
+});
 
 async function ProjectArchive() {
   const projects = await withDbRetry(getActiveProjects);

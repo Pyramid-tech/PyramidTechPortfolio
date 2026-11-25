@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 
 import { BookForm } from '@/components/forms';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Start a project',
   description:
     'Tell Pyramid about your project. We reply within two working days with a first take on scope, timeline and cost.',
-  alternates: { canonical: '/book' },
-};
+  path: '/book',
+});
 
 const Index = () => {
   return (
