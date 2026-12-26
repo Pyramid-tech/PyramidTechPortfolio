@@ -3,7 +3,6 @@ import {
   AmbientLight,
   BufferAttribute,
   BufferGeometry,
-  CanvasTexture,
   Color,
   ColorManagement,
   DirectionalLight,
@@ -31,6 +30,8 @@ import {
   WebGLRenderer,
 } from 'three';
 
+import { radialTexture, smooth } from '@/lib/three-helpers';
+
 interface Options {
   onPhase?: (phase: number) => void;
 }
@@ -40,11 +41,6 @@ const STILL_FRAME = 6.5;
 const HALF = 0.95;
 const BASE_Y = -0.55;
 const APEX_Y = 0.75;
-
-const smooth = (from: number, to: number, x: number) => {
-  const k = Math.min(1, Math.max(0, (x - from) / (to - from)));
-  return k * k * (3 - 2 * k);
-};
 
 const channel = (styles: CSSStyleDeclaration, name: string, fallback: string) => {
   const parts = styles.getPropertyValue(name).trim().split(/\s+/).map(Number);
@@ -72,29 +68,6 @@ const readPalette = () => {
     gridOpacity: light ? 0.9 : 0.55,
     glowOpacity: light ? 0.16 : 0.3,
   };
-};
-
-const radialTexture = () => {
-  const size = 128;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const context = canvas.getContext('2d');
-  if (context) {
-    const gradient = context.createRadialGradient(
-      size / 2,
-      size / 2,
-      0,
-      size / 2,
-      size / 2,
-      size / 2,
-    );
-    gradient.addColorStop(0, 'rgba(255,255,255,1)');
-    gradient.addColorStop(1, 'rgba(255,255,255,0)');
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, size, size);
-  }
-  return new CanvasTexture(canvas);
 };
 
 export default function mountBlueprint(canvas: HTMLCanvasElement, { onPhase }: Options = {}) {

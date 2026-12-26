@@ -11,6 +11,8 @@ import {
   type ReactNode,
 } from 'react';
 
+import { isChristmasSeason } from '@/lib/season';
+
 import { DEFAULT_THEME, THEME_STORAGE_KEY, type Theme } from './constants';
 
 const TRANSITION_CLASS = 'theme-transition';
@@ -47,7 +49,7 @@ const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
     const media = window.matchMedia('(prefers-color-scheme: light)');
     const followSystem = (event: MediaQueryListEvent) => {
-      if (readStored()) return;
+      if (readStored() || isChristmasSeason()) return;
       const next: Theme = event.matches ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       setThemeState(next);

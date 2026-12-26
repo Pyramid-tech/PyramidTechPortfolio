@@ -49,6 +49,7 @@ module.exports = {
 
       zIndex: {
         raised: '10',
+        snow: '50',
         header: '100',
         floating: '150',
         scrim: '200',
