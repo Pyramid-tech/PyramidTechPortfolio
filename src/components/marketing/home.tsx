@@ -6,6 +6,7 @@ import { useHashScroll } from '@/hooks/use-hash-scroll';
 import type { HomeContent } from '@/types/home-content';
 import type { ProjectCardDTO } from '@/types/project';
 
+import { Snow } from './festive';
 import Hero from './hero';
 import About from './about';
 import Services from './services';
@@ -30,6 +31,8 @@ export default function Home({ hasTeam, content, featuredProjects }: Props) {
       <About content={content.about} hasTeam={hasTeam} />
       <Approach content={content.approach} />
       <CallToAction content={content.cta} />
+
+      <Snow />
 
       {/* disable cursor here */}
       <ShadowCursor />

@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/button';
+import { FestiveTree } from './festive';
 import { HeroFrameMobile, HeroFrameOne, HeroFrameThree, HeroFrameTwo } from './hero-frames';
 import useFloatingImages from '@/hooks/use-floating-images';
 import { useIsCoarsePointer } from '@/hooks/use-media-query';
@@ -111,6 +112,8 @@ const Hero = ({ content }: Props) => {
         <div className="pointer-events-none absolute left-0 top-0 z-0 h-full w-full landscape:hidden">
           <HeroFrameMobile />
         </div>
+
+        <FestiveTree />
       </div>
     </section>
   );
