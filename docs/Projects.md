@@ -190,7 +190,7 @@ Each module takes an optional heading, and **↑ ↓** reorder them.
 
 Only for apps published on the App Store or Google Play. Leave it empty for everything else.
 
-Apple and Google both refuse an app that has no public privacy policy page. Writing the policy here gives the app its own page at `/work/name-of-project/privacy`. Nothing on the site links to it; you paste the address into App Store Connect and Play Console, and the app links to it from its settings or sign-up screen.
+Apple and Google both refuse an app that has no public privacy policy page. Writing the policy here gives the app its own page at `/work/name-of-project/privacy`. The project page links to it with a small _Privacy policy_ link under the store badges, shown only when there is a policy. You also paste the address into App Store Connect and Play Console, and the app links to it from its settings or sign-up screen.
 
 | Field              | Notes                                                                                                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |

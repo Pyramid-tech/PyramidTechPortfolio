@@ -209,6 +209,7 @@ export interface ProjectCardDTO {
 export interface ProjectDetailDTO extends ProjectCardDTO {
   overview: string;
   industry: string | null;
+  hasPrivacyPolicy: boolean;
   media: ProjectMediaDTO[];
   actions: ProjectActionDTO[];
   sections: ProjectSectionDTO[];
