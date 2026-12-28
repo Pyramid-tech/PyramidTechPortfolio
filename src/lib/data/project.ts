@@ -238,6 +238,7 @@ export async function getActiveProjectBySlug(slug: string): Promise<ProjectDetai
     ...toCardDTO(row, projectMedia, projectActions),
     overview: row.overview,
     industry: row.industry,
+    hasPrivacyPolicy: Boolean(row.privacyPolicy),
     media: projectMedia,
     actions: projectActions,
     sections: sections.get(row.id) ?? [],

@@ -32,6 +32,14 @@ const ProjectHero: FC<{ project: ProjectDetailDTO }> = ({ project }) => {
               {project.summary}
             </p>
             {actions.length > 0 && <ProjectActions actions={actions} size="md" />}
+            {project.hasPrivacyPolicy && (
+              <Link
+                href={`/work/${project.slug}/privacy`}
+                className="-mt-3 inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-text-3 transition hover:text-text-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Privacy policy <span aria-hidden>→</span>
+              </Link>
+            )}
           </div>
 
           <ProjectFacts project={project} />
