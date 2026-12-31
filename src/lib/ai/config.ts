@@ -19,7 +19,7 @@ export const groqConfig = {
   /** Used when the input is text-only. */
   textModel: process.env.GROQ_TEXT_MODEL ?? 'llama-3.3-70b-versatile',
   /** Used when a member photo is included (multimodal). */
-  visionModel: process.env.GROQ_VISION_MODEL ?? 'qwen/qwen3.6-27b',
+  visionModel: process.env.GROQ_VISION_MODEL ?? 'qwen/qwen3.8-27b',
   /** Score (inclusive) at or above which a member is auto-published. */
   confidenceThreshold: intFromEnv(process.env.GROQ_CONFIDENCE_THRESHOLD, 50),
   /** Hard timeout for a single Groq call; on timeout the member is held for approval. */
